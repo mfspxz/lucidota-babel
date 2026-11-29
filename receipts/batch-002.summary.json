@@ -1,0 +1,27 @@
+{
+  "batch": "batch-002",
+  "total_tests": 3456,
+  "total_fails": 0,
+  "acceptance_gate": {"transforms": ["symbol_permutation", "serialization_shuffle", "graph_isomorphism", "cross_domain_relabelling"], "fails": 0, "verdict": "PASS"},
+  "contradiction_survival": "NOT-EXPRESSIBLE — the three deterministic subjects have no claim representation; a contested arc is either present or absent in the graph, so no conclusion can hold a claim and its negation simultaneously. Activates with a claim-bearing subject.",
+  "tests_per_sec": 905.2,
+  "wall_secs": 3.818,
+  "fixtures_banked": 0,
+  "fixtures_replayed": 73,
+  "fixture_replay_reproduced": 0,
+  "fixture_replay_not_reproduced": 73,
+  "per_transform": {
+    "context_rotation": {"class": "reversible", "tests": 288, "pass": 288, "fail": 0, "measured": 0, "not_applicable": 0, "invariance_failure_rate": 0, "residual_mean": null, "residual_max": null, "drift_mean": null, "drift_max": null},
+    "contradictory_evidence_injection": {"class": "mutation", "tests": 288, "pass": 288, "fail": 0, "measured": 0, "not_applicable": 0, "invariance_failure_rate": null, "residual_mean": null, "residual_max": null, "drift_mean": 0.2598124006259159, "drift_max": 0.6473912366582063},
+    "controlled_information_removal": {"class": "mutation", "tests": 288, "pass": 288, "fail": 0, "measured": 0, "not_applicable": 0, "invariance_failure_rate": null, "residual_mean": null, "residual_max": null, "drift_mean": 0.2924300276931756, "drift_max": 1.2274157726971415},
+    "cross_domain_relabelling": {"class": "reversible", "tests": 288, "pass": 288, "fail": 0, "measured": 0, "not_applicable": 0, "invariance_failure_rate": 0, "residual_mean": null, "residual_max": null, "drift_mean": null, "drift_max": null},
+    "graph_isomorphism": {"class": "reversible", "tests": 288, "pass": 288, "fail": 0, "measured": 0, "not_applicable": 0, "invariance_failure_rate": 0, "residual_mean": null, "residual_max": null, "drift_mean": null, "drift_max": null},
+    "irrelevant_subgraph_injection": {"class": "mutation", "tests": 288, "pass": 288, "fail": 0, "measured": 0, "not_applicable": 0, "invariance_failure_rate": null, "residual_mean": null, "residual_max": null, "drift_mean": null, "drift_max": null},
+    "logical_rewrite": {"class": "reversible", "tests": 288, "pass": 288, "fail": 0, "measured": 0, "not_applicable": 0, "invariance_failure_rate": 0, "residual_mean": null, "residual_max": null, "drift_mean": null, "drift_max": null},
+    "node_relocation": {"class": "reversible", "tests": 288, "pass": 288, "fail": 0, "measured": 0, "not_applicable": 0, "invariance_failure_rate": 0, "residual_mean": null, "residual_max": null, "drift_mean": null, "drift_max": null},
+    "serialization_shuffle": {"class": "reversible", "tests": 288, "pass": 288, "fail": 0, "measured": 0, "not_applicable": 0, "invariance_failure_rate": 0, "residual_mean": null, "residual_max": null, "drift_mean": null, "drift_max": null},
+    "symbol_permutation": {"class": "reversible", "tests": 288, "pass": 288, "fail": 0, "measured": 0, "not_applicable": 0, "invariance_failure_rate": 0, "residual_mean": null, "residual_max": null, "drift_mean": null, "drift_max": null},
+    "zoom_in": {"class": "lossy", "tests": 288, "pass": 0, "fail": 0, "measured": 288, "not_applicable": 0, "invariance_failure_rate": null, "residual_mean": 0.0635051195685049, "residual_max": 0.7612121087913297, "drift_mean": null, "drift_max": null},
+    "zoom_out": {"class": "lossy", "tests": 288, "pass": 0, "fail": 0, "measured": 288, "not_applicable": 0, "invariance_failure_rate": null, "residual_mean": 0.41835443722777366, "residual_max": 1, "drift_mean": null, "drift_max": null}
+  }
+}

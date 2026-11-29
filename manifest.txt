@@ -1,0 +1,11 @@
+# BABEL batch manifest — slice 1
+# graphs x subjects x transforms x seeds
+graph karate
+graph lm11
+graph path5
+graph cycle6
+graph two_triangles
+graph diamond
+subjects all
+transforms all
+seeds 1..16
