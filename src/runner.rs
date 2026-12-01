@@ -415,6 +415,24 @@ pub fn run(manifest_path: &str, batch: Option<String>) -> i32 {
         .iter()
         .map(|name| stats.get(*name).map(|s| s.fail).unwrap_or(0))
         .sum();
+    // Required coverage (fix 2026-12-01, external review High finding):
+    // a gate transform with no recorded tests is MISSING COVERAGE, not
+    // zero failures. The gate may only PASS when every required transform
+    // actually ran (tests > 0) and recorded zero failures.
+    let gate_missing: Vec<&str> = GATE
+        .iter()
+        .filter(|name| stats.get(**name).map(|s| s.tests).unwrap_or(0) == 0)
+        .cloned()
+        .collect();
+    // ONE verdict value, used by the summary, the console line and the
+    // process exit code — three renderings of the gate must never diverge.
+    let gate_verdict = if !gate_missing.is_empty() {
+        "FAIL — MISSING REQUIRED COVERAGE"
+    } else if gate_fails == 0 {
+        "PASS"
+    } else {
+        "FAIL — ENGINE BUG"
+    };
     let total_fails: u64 = stats.values().map(|s| s.fail).sum();
 
     let mut summary = String::new();
@@ -423,10 +441,11 @@ pub fn run(manifest_path: &str, batch: Option<String>) -> i32 {
     summary.push_str(&format!("  \"total_tests\": {},\n", total_tests));
     summary.push_str(&format!("  \"total_fails\": {},\n", total_fails));
     summary.push_str(&format!(
-        "  \"acceptance_gate\": {{\"transforms\": [{}], \"fails\": {}, \"verdict\": \"{}\"}},\n",
+        "  \"acceptance_gate\": {{\"transforms\": [{}], \"fails\": {}, \"missing_coverage\": [{}], \"verdict\": \"{}\"}},\n",
         GATE.iter().map(|g| format!("\"{}\"", g)).collect::<Vec<_>>().join(", "),
         gate_fails,
-        if gate_fails == 0 { "PASS" } else { "FAIL — ENGINE BUG" }
+        gate_missing.iter().map(|g| format!("\"{}\"", g)).collect::<Vec<_>>().join(", "),
+        gate_verdict
     ));
     summary.push_str(&format!(
         "  \"contradiction_survival\": \"NOT-EXPRESSIBLE — the three deterministic subjects have no claim representation; a contested arc is either present or absent in the graph, so no conclusion can hold a claim and its negation simultaneously. Activates with a claim-bearing subject.\",\n"
@@ -499,9 +518,10 @@ pub fn run(manifest_path: &str, batch: Option<String>) -> i32 {
     );
     println!("tests/sec: {:.1}  wall: {:.2}s", tests_per_sec, wall_secs);
     println!(
-        "ACCEPTANCE GATE (permutation/shuffle/isomorphism/cross-domain on deterministic subjects): {} ({} fails)",
-        if gate_fails == 0 { "PASS" } else { "FAIL — ENGINE BUG" },
-        gate_fails
+        "ACCEPTANCE GATE (permutation/shuffle/isomorphism/cross-domain on deterministic subjects): {} ({} fails, {} missing)",
+        gate_verdict,
+        gate_fails,
+        gate_missing.len()
     );
     for (name, st) in &stats {
         if st.fail > 0 {
@@ -509,9 +529,9 @@ pub fn run(manifest_path: &str, batch: Option<String>) -> i32 {
         }
     }
     println!("receipts: {}  summary: {}", receipts_path, summary_path);
-    if gate_fails > 0 {
-        1
-    } else {
+    if gate_verdict == "PASS" {
         0
+    } else {
+        1
     }
 }
