@@ -1,0 +1,16 @@
+{
+  "batch": "batch-gate-negtest2",
+  "total_tests": 6,
+  "total_fails": 0,
+  "acceptance_gate": {"transforms": ["symbol_permutation", "serialization_shuffle", "graph_isomorphism", "cross_domain_relabelling"], "fails": 0, "missing_coverage": ["symbol_permutation", "serialization_shuffle", "graph_isomorphism", "cross_domain_relabelling"], "verdict": "FAIL — MISSING REQUIRED COVERAGE"},
+  "contradiction_survival": "NOT-EXPRESSIBLE — the three deterministic subjects have no claim representation; a contested arc is either present or absent in the graph, so no conclusion can hold a claim and its negation simultaneously. Activates with a claim-bearing subject.",
+  "tests_per_sec": 331.3,
+  "wall_secs": 0.018,
+  "fixtures_banked": 0,
+  "fixtures_replayed": 73,
+  "fixture_replay_reproduced": 0,
+  "fixture_replay_not_reproduced": 73,
+  "per_transform": {
+    "logical_rewrite": {"class": "reversible", "tests": 6, "pass": 6, "fail": 0, "measured": 0, "not_applicable": 0, "invariance_failure_rate": 0, "residual_mean": null, "residual_max": null, "drift_mean": null, "drift_max": null}
+  }
+}
