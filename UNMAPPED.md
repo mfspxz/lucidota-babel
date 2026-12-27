@@ -80,3 +80,24 @@ The operation's central concepts have no canonical terms.
 - Authorization status: AUTHORIZED (Lane B3 tasking; no canonical term created or amended)
 - Epistemic status: 0 (UNKNOWN) for every unmapped row above — by construction
 - Operational health: HEALTHY (no production binding depends on this crosswalk yet)
+
+---
+
+## Addendum — Lane J step 1 (2026-12-01): extended-source search
+
+The 18 concepts above were re-searched against the full Lane J primary-source
+set (this document's original search covered GO-50 + onto-008 only):
+OFFICIAL_ONTOLOGY.json (GO-25, 48 terms), IO_ACTIVE_TERMS.json (IO-25, 25
+terms), the CO-25 June registry (25 terms), the full 25-primitive D-25
+instance, and the pack-co25 texts. Full record: `LANE-J-STEP1-RECORD.md`;
+machine rows appended to `crosswalk.jsonl` (section `J1:draft-coverage`).
+
+- **Draft mappings (SPECIFIED, not decided): 2** — organelles → CO-06 MODULE;
+  Generative residue (R01–R13) → IO-@75 RESIDUE. Draft coverage is now
+  73/89; decided coverage is unchanged at 71/89.
+- **NO-MAPPING-FOUND: the other 16** — each with candidates considered and
+  rejected on semantics (recorded per item in the step-1 record). They remain
+  UNKNOWN and are named residue: closure still requires what this document's
+  "What would close each cluster" section says — LOCK §7 gates + operator
+  ratification, artefact recovery (Nerve), or operator withdrawal of a
+  category label (TinyML IDS). No term was created or amended by this lane.
