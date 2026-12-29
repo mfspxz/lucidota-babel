@@ -1,0 +1,14 @@
+{
+  "lane": "J",
+  "step": 1,
+  "wave": 1,
+  "date": "2026-12-01",
+  "state": "ADVANCED",
+  "units": "coverage items dispositioned 18/18; draft coverage 73/89 (decided coverage unchanged 71/89); decided tallies unchanged PROVEN 36 / UNKNOWN 53 / DISPROVEN 6",
+  "drafts_specified": ["organelles -> CO-06 MODULE", "Generative residue (R01-R13) -> IO-@75 RESIDUE"],
+  "no_mapping_found": 16,
+  "step2_design": "53 UNKNOWN rows: 37 decidable (3 gated on named events), 16 residue-candidates",
+  "record": "LANE-J-STEP1-RECORD.md",
+  "canonical_ontology_mutated": false,
+  "metrics_json_edited": false
+}
